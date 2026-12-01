@@ -280,19 +280,29 @@ def format_message(r: dict) -> str:
 def calculate_from_payload(payload: str) -> str:
     return format_message(calculate(decode_payload(payload)))
 
-def _get(data, name):
-    try:
-        v = data.get(name)
-    except Exception:
-        v = None
-    return "" if v is None else str(v).strip()
+
+import json
+
+
+def _to_dict(data):
+    if isinstance(data, dict):
+        return data
+    if isinstance(data, (bytes, bytearray)):
+        data = data.decode("utf-8")
+    if isinstance(data, str):
+        return json.loads(data)
+    return dict(data)
 
 
 def handle(data):
     try:
-        payload = "v1_%s_m%s_a%s_s%s_p%s" % tuple(_get(data, k) for k in ("t", "m", "a", "s", "p"))
+        d = _to_dict(data)
+        vals = [str(d.get(k, "")).strip() for k in ("t", "m", "a", "s", "p")]
+        payload = "v1_%s_m%s_a%s_s%s_p%s" % tuple(vals)
         full = calculate_from_payload(payload)
         part1 = full.replace(DISCLAIMER, "").rstrip()
         return {"ok": 1, "part1": part1, "part2": DISCLAIMER}
-    except Exception:
-        return {"ok": 0, "part1": "", "part2": ""}
+    except Exception as e:
+        import traceback
+        tb = traceback.format_exc().splitlines()
+        return {"ok": 0, "err": " | ".join(tb[-3:])[:400], "part1": "", "part2": ""}
