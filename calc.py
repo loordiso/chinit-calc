@@ -288,16 +288,11 @@ def _get(data, name):
     return "" if v is None else str(v).strip()
 
 
-import json
-
 def handle(data):
     try:
-        if isinstance(data, str):
-            data = json.loads(data)
-        payload = "v1_%s_m%s_a%s_s%s_p%s" % tuple(
-            str(data.get(k, "")) for k in ("t", "m", "a", "s", "p"))
+        payload = "v1_%s_m%s_a%s_s%s_p%s" % tuple(_get(data, k) for k in ("t", "m", "a", "s", "p"))
         full = calculate_from_payload(payload)
         part1 = full.replace(DISCLAIMER, "").rstrip()
         return {"ok": 1, "part1": part1, "part2": DISCLAIMER}
-    except Exception as e:
-        return {"ok": 0, "err": repr(e)[:300]}
+    except Exception:
+        return {"ok": 0, "part1": "", "part2": ""}
