@@ -290,9 +290,14 @@ def _get(data, name):
 
 def handle(data):
     try:
-        payload = "v1_%s_m%s_a%s_s%s_p%s" % tuple(_get(data, k) for k in ("t", "m", "a", "s", "p"))
-        full = calculate_from_payload(payload)
-        part1 = full.replace(DISCLAIMER, "").rstrip()
-        return {"ok": 1, "part1": part1, "part2": DISCLAIMER}
-    except Exception:
-        return {"ok": 0, "part1": "", "part2": ""}
+        payload = {
+            "type": str(data.get("t", "")),
+            "model": str(data.get("m", "")),
+            "age": str(data.get("a", "")),
+            "symptom": str(data.get("s", "")),
+            "paid": str(data.get("p", "")),
+        }
+        result = calculate_from_payload(payload)
+        return {"ok": 1, "part1": result["part1"], "part2": DISCLAIMER}
+    except Exception as e:
+        return {"ok": 0, "err": str(e)[:200]}
