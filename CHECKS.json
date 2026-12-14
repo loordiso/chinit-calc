@@ -1,0 +1,67 @@
+{
+  "built_at": "2026-12-13",
+  "source_site": "original CHINIT.PRO site archive",
+  "source_calculator": "Калькулятор новый.zip",
+  "kb_counts": {
+    "categories": 8,
+    "brands": 30,
+    "models": 105,
+    "faults": 90,
+    "symptoms": 85
+  },
+  "site_counts": {
+    "html_pages": 129,
+    "fault_pages": 90,
+    "sitemap_urls": 125,
+    "precache_items": 143,
+    "precache_fault_pages": 90
+  },
+  "latest_changes": [
+    "Страница method.html переработана в общий шаблон сайта и описывает фактические формулы, порядок правил, пороги и ограничения engine.js.",
+    "Созданы индивидуальные страницы всех 90 неисправностей; страницы содержат признаки, дифференциальные отличия, безопасные действия, профессиональные проверки, ориентир расходов и связанные симптомы.",
+    "Для каждой fault-страницы добавлен уникальный диагностический раздел, Article/FAQ/Breadcrumb structured data и индивидуальное SEO-описание.",
+    "В качестве основного фирменного lockup используется выбранный горизонтальный PNG brand/logo-option-1.png в шапке, футере и паспорте.",
+    "Восстановлены комфортные размеры шрифтов футера: ссылки 16px на desktop / 15px на mobile, описание 16px / 15px.",
+    "Паспорт поломки использует рекурсивное извлечение текста с пробелами между inline-элементами и переносами между блочными секциями.",
+    "Добавлена функция История техники CHINIT с локальным журналом расчётов, фактических ремонтов, расходов и сроков гарантии; Индекс затрат сравнивает только фактические расходы с ценой нового аналога.",
+    "История не синхронизируется с сервером: локальные записи можно экспортировать/импортировать JSON.",
+    "Обновлены privacy.html, меню, sitemap.xml и service worker; новая версия кеша chinit-v14-history-index-fault-pages.",
+    "Выбранный знак logo-concept-1 установлен слева, брендовая надпись chinit.pro и «Владимир и область» расположена справа; под знаком текста нет.",
+    "Единая типографика: локальные Inter для основного текста и Manrope для заголовков; все WOFF2 хранятся в fonts/; удалены некорректные и дублирующие пути; внешние запросы к font-файлам отсутствуют.",
+    "Страница «Мастерам» дополнена прозрачной моделью пилота и описанием участия специалистов в будущем Пульсе модели; отсутствуют обещания гарантированных заявок.",
+    "Добавлена отдельная страница pulse-model.html о проекте общероссийской базы ремонтов и стандартах достоверности; в меню, футере, sitemap.xml и service worker добавлена навигация.",
+    "Журнал поддерживает фактические расходы, согласованную смету, деталь, гарантию и контроль результата через 7 и 30 дней. Обезличенный экспорт не включает свободные заметки, имя/контакты, адрес и произвольное поле региона; фиксирует источник как ввод владельца и не заявляет независимую проверку.",
+    "Политика конфиденциальности уточнена: обезличенный кейс создаётся на устройстве пользователя и не отправляется автоматически."
+  ],
+  "tests": {
+    "html_local_links": "passed: 0 missing local links across all HTML pages",
+    "assets": "passed: 0 missing images/scripts/styles",
+    "structured_data": "passed",
+    "external_js_syntax": "passed",
+    "inline_js_syntax": "passed: 50 inline blocks",
+    "fault_pages": "90 pages / 90 KB faults; 0 missing unique diagnostic notes; 0 missing structured data pages; main text 797-1141 words",
+    "fault_meta": "individual descriptions 99-144 chars",
+    "homepage": "2 category cards (washer/fridge); 3 guide cards; search is in static HTML after metrics",
+    "engine_runtime": "passed: one real model/symptom evaluation for each of 8 categories returned status=ok and a verdict",
+    "journal_runtime": "passed: local device/estimate/repair record and catalog reference price lookup tested with mocked browser storage",
+    "passport_spacing": "passed: synthetic DOM copy test confirms spaces and line breaks between labels, values, causes and sections",
+    "service_worker": "passed: all precache URLs exist and all 90 fault pages are included",
+    "visual_browser_test": "not performed: headless browser did not complete in this environment",
+    "local_fonts": "passed: 128 HTML pages link the local fonts/fonts.css; 8 local WOFF2 assets present; no external font URLs/imports found",
+    "partner_page": "passed: partner-v16 landing page, single breadcrumb, pilot transparency and future model-pulse partnership section",
+    "pulse_model_page": "passed: dedicated SEO landing page; no current public aggregate stats claimed; links in menu/footer/sitemap/service worker",
+    "anonymous_case_export": "static review passed: no owner/service identity, free notes or arbitrary region included; dates reduced to month; source flagged owner-entered and not independently verified",
+    "repair_followup": "passed: 7-day and 30-day forms and calendar reminders present",
+    "brand_lockup": "passed: logo-concept-1 mark left; chinit.pro + Владимир и область text right; light inverse mark in footer",
+    "journal_followup": "passed: immediate check, 7-day and 30-day owner-reported follow-up UI and calendar reminders are present"
+  },
+  "known_limits": [
+    "Проценты причин являются относительными модельными оценками, а не эмпирической статистикой подтверждённых ремонтов.",
+    "Личная история хранится в браузере пользователя на устройстве; для переноса или резервирования нужен экспорт JSON.",
+    "Индекс затрат — вспомогательная метрика и не выносит самостоятельный вердикт о замене.",
+    "Оценка не заменяет инструментальную диагностику и точную смету специалиста.",
+    "Пульс модели пока является локальным протоколом и добровольным JSON-экспортом; централизованный сбор и публичная статистика не запущены.",
+    "Причины и детали в локальном паспорте вводит владелец со слов мастера; независимая партнёрская верификация требует отдельного серверного контура.",
+    "Публичные агрегаты должны показываться с размером выборки и периодом наблюдения; минимальные выборки следует скрывать, а не превращать в проценты."
+  ]
+}
